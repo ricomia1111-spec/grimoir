@@ -372,6 +372,7 @@ body.light .tr-kw{color:#7d5518}
 @media(prefers-reduced-motion:reduce){.tr-in{transition:none}}
 </style>
 <style>.cx-item{margin:10px 0}.cx-item summary{cursor:pointer;font:400 20px var(--serif)}.cx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.cx-sym{margin:0;padding:10px;text-align:center;border:1px solid var(--gold-line);border-radius:12px;background:var(--bg);color:var(--text);font:13px var(--sans)}.cx-sym svg{width:100%;height:auto;aspect-ratio:1;display:block;margin-bottom:6px}.cx-seal{display:block;color:var(--text)}</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a0f17"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Grimoire"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style id="polish">
 /* ===== Polish layer ===== */
 :root{--seal:201,160,90;--ease:cubic-bezier(.2,.7,.2,1);--ring:0 0 0 2px var(--bg),0 0 0 4px rgba(201,160,90,.75)}
@@ -544,7 +545,31 @@ html body .realm-backdrop{height:100vh;height:-webkit-fill-available}
 }
 @media (hover:none){html body .nav-item:not(.active):hover{transform:none}html body .small-card:hover,html body .feature:hover,html body .library-list>*:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.realm-backdrop,.realm-backdrop::before{animation:none!important;transform:none!important}}
+/* ===== v3: glowing gilded borders & bolder seals ===== */
+@property --pl-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+html body .panel::before{border:0!important;padding:1.2px;border-radius:10px;
+ background:conic-gradient(from var(--pl-a),rgba(201,160,90,.15) 0deg,rgba(201,160,90,.15) 250deg,rgba(255,224,160,.95) 300deg,rgba(201,160,90,.15) 350deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ animation:pl-orbit 7s linear infinite}
+html body .panel:nth-child(2n)::before{animation-duration:9s;animation-direction:reverse}
+html body .panel:nth-child(3n)::before{animation-duration:11s}
+@keyframes pl-orbit{to{--pl-a:360deg}}
+html body .panel{animation:pl-rise .55s var(--ease) both,pl-halo 6s ease-in-out infinite}
+@keyframes pl-halo{0%,100%{box-shadow:0 10px 30px -18px rgba(90,60,20,.45),0 0 0 rgba(214,170,90,0)}50%{box-shadow:0 10px 30px -18px rgba(90,60,20,.45),0 0 22px rgba(214,170,90,.35)}}
+html body:not(.light) .panel{animation-name:pl-rise,pl-halo-d}
+@keyframes pl-halo-d{0%,100%{box-shadow:0 0 0 rgba(214,160,80,0)}50%{box-shadow:0 0 26px rgba(214,160,80,.28)}}
+/* seal: stronger and on more cards */
+html body.light{--seal:120,80,20}
+html body .feature:after{opacity:1;filter:drop-shadow(0 0 6px rgba(var(--seal),.5))}
+html body .hero-row{position:relative;overflow:hidden}
+html body .hero-row::after{content:"";position:absolute;inset:auto;left:auto;bottom:auto;border:0;transform:none;box-shadow:none;width:420px!important;height:420px!important;right:-140px!important;top:-140px!important;left:auto!important;bottom:auto!important;border-radius:50%;pointer-events:none;z-index:3!important;
+ background:repeating-conic-gradient(rgba(214,175,100,.5) 0 .7deg,transparent .7deg 10deg),radial-gradient(circle,transparent 44%,rgba(214,175,100,.6) 44.4%,transparent 45%),radial-gradient(circle,transparent 30%,rgba(214,175,100,.5) 30.4%,transparent 31%)!important;
+ -webkit-mask:radial-gradient(circle,transparent 46%,#000 46.5%,#000 55%,transparent 55.5%,transparent 60%,#000 60.5%,#000 61.5%,transparent 62%);mask:radial-gradient(circle,transparent 46%,#000 46.5%,#000 55%,transparent 55.5%,transparent 60%,#000 60.5%,#000 61.5%,transparent 62%);
+ animation:pl-spin 90s linear infinite reverse;opacity:.7}
+@media (max-width:640px){html body .hero-row::after{width:300px!important;height:300px!important;right:-120px!important;top:-110px!important}}
+@media (prefers-reduced-motion:reduce){html body .panel::before,html body .hero-row::after{animation:none!important}}
 </style>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
